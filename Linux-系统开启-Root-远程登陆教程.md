@@ -1,8 +1,6 @@
 # Linux 系统开启 Root 远程登陆教程
 ## Debian & Ubuntu 系统开启教程
 
-- PS：打开PVE，选择对应的CT容器。
-
 ### 方法一
 ####  1、使用以下命令，添加 PermitRootLogin yes , 并重启SSH服务
 ~~~
