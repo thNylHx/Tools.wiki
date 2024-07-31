@@ -171,3 +171,22 @@ openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout 
   "vmess-aead": true
 }
 ```
+
+### 启动服务
+
+```bash
+# 重新加载
+systemctl daemon-reload
+
+# 启动 V2Ray 服务
+systemctl start v2ray
+
+# 重启 V2Ray 服务
+systemctl restart v2ray
+
+# 设置开机启动
+systemctl enable v2ray
+
+# 检查 V2Ray 服务状态
+systemctl status v2ray
+```
