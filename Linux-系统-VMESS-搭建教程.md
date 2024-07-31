@@ -21,6 +21,12 @@ bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/
 openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout /usr/local/etc/v2ray/server.key -out /usr/local/etc/v2ray/server.crt -subj "/CN=bing.com" -days 36500 && chown v2ray /usr/local/etc/v2ray/server.key && chown v2ray /usr/local/etc/v2ray/server.crt
 ```
 
+### 配置文件路径
+
+```bash
+/usr/local/etc/v2ray/config.json
+```
+
 ### 服务端配置 vmess+tcp （不需要域名和证书）
 
 ```bash
