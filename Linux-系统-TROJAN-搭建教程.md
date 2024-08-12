@@ -21,16 +21,17 @@ unzip trojan-go-linux-amd64.zip
 #### 有域名
 
 #### 无域名
-##### 方案1
 ```bash
+# 方案1
+
 # 生成私钥：
 openssl ecparam -genkey -name prime256v1 -out server.key
 
 # 生成证书：
 openssl req -new -x509 -days 36500 -key ca.key -out server.crt  -subj "/CN=bing.com"
 
-##### 方案2
-```bash
+# 方案2
+
 openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout /root/Trojan/server.key -out /root/Trojan/server.crt -subj "/CN=bing.com" -days 36500 && chown Trojan /root/Trojan/server.key && chown Trojan /root/Trojan/server.crt
 ```
 
