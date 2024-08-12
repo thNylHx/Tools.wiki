@@ -28,7 +28,7 @@ unzip trojan-go-linux-amd64.zip
 openssl ecparam -genkey -name prime256v1 -out server.key
 
 # 生成证书：
-openssl req -new -x509 -days 36500 -key ca.key -out server.crt  -subj "/CN=bing.com"
+openssl req -new -x509 -days 36500 -key server.key -out server.crt  -subj "/CN=bing.com"
 
 # 方案2
 
