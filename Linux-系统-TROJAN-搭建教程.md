@@ -37,7 +37,7 @@ openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout 
 
 ### 五、创建 config.json 文件，并配置
 ```bash
-nano /Trojan/config.json
+nano /root/Trojan/config.json
 ```
 #### Trojan-go 配置文件，按需修改
 ```bash
