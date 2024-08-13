@@ -34,6 +34,7 @@ unzip v2ray-linux-64.zip
 ```
 
 ### 申请证书
+#### 有域名
 ```bash
 # 安装acme：
 curl https://get.acme.sh | sh
@@ -54,9 +55,7 @@ acme.sh  --issue -d 替换为你的域名 --standalone -k ec-256
 acme.sh --installcert -d 替换为你的域名 --ecc  --key-file   /root/V2ray/server.key   --fullchain-file /root/V2ray/server.crt 
 ```
 
-# 有域名
-
-# 无域名
+#### 无域名
 ```bash
 # 生成私钥：
 openssl ecparam -genkey -name prime256v1 -out server.key
