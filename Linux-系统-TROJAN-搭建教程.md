@@ -57,6 +57,32 @@ nano /root/Trojan/config.json
 }
 ```
 
+### 六、复制 trojan-go.service 到 /etc/systemd/system
+```bash
+cp /root/Trojan/example/trojan-go.service /etc/systemd/system
+```
+
+#### 六.一、把下面代码复制并替换掉原来的代码
+```bash
+[Unit]
+Description=Trojan-Go - An unidentifiable mechanism that helps you bypass GFW
+Documentation=https://p4gefau1t.github.io/trojan-go/
+After=network.target nss-lookup.target
+
+[Service]
+User=nobody
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/root/Trojan/trojan-go -config /root/Trojan/config.json
+Restart=on-failure
+RestartSec=10s
+LimitNOFILE=infinity
+
+[Install]
+WantedBy=multi-user.target
+```
+
 ### 启动
 ```bash
 # 重新加载
@@ -66,8 +92,8 @@ systemctl daemon-reload
 systemctl enable trojan-go
 
 # 启动 Trojan-Go
-systemctl start trojan-go  
+systemctl start trojan-go
 
 # 查看 Trojan-Go 状态
-systemctl status trojan-go 
+systemctl status trojan-go
 ```
