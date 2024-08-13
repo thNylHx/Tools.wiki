@@ -13,7 +13,7 @@ wget https://github.com/p4gefau1t/trojan-go/releases/download/v0.10.6/trojan-go-
 
 ### 三、解压 Trojan-go
 ```bash
-unzip trojan-go-linux-amd64.zip
+unzip trojan-go-linux-amd64.zip && trojan-go-linux-amd64.zip
 ```
 
 ### 四、申请证书（包含自签证书）
