@@ -89,7 +89,7 @@ openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout 
 }
 ```
 
-### 服务端配置 vmess+tcp+tls （需要域名和证书）
+### 服务端配置 vmess+ws+tls （需要域名和证书）
 
 ```bash
 {
@@ -132,7 +132,7 @@ openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout 
 }
 ```
 
-### 服务端配置 vmess+ws+tls （需要域名和证书）
+### 服务端配置 vmess+tcp+tls （需要域名和证书）
 
 ```bash
 {
