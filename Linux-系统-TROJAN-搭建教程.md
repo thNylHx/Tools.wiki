@@ -51,8 +51,8 @@ nano /root/Trojan/config.json
         "your_awesome_password"
     ],
     "ssl": {
-        "cert": "server.crt",
-        "key": "server.key"
+        "cert": "/root/Trojan/server.crt",
+        "key": "/root/Trojan/server.key"
     }
 }
 ```
