@@ -77,7 +77,7 @@ User=root
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
 AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
-ExecStart=/root/v2ray/v2ray run -config /root/V2ray/config.json
+ExecStart=/root/V2ray/v2ray run -config /root/V2ray/config.json
 Restart=on-failure
 RestartPreventExitStatus=23
 
