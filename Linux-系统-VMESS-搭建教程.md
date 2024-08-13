@@ -30,7 +30,7 @@ wget https://github.com/v2fly/v2ray-core/releases/download/v5.16.1/v2ray-linux-6
 
 #### 解压 V2ray
 ```bash
-unzip v2ray-linux-64.zip
+unzip v2ray-linux-64.zip && rm v2ray-linux-64.zip
 ```
 
 ### 申请证书（非必须）
