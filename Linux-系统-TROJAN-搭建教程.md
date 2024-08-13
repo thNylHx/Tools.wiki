@@ -64,6 +64,7 @@ cp /root/Trojan/example/trojan-go.service /etc/systemd/system
 
 #### 六.一、把下面代码复制并替换掉原来的代码
 ```bash
+cat << EOF > /etc/systemd/system/trojan-go.service
 [Unit]
 Description=Trojan-Go - An unidentifiable mechanism that helps you bypass GFW
 Documentation=https://p4gefau1t.github.io/trojan-go/
@@ -81,6 +82,7 @@ LimitNOFILE=infinity
 
 [Install]
 WantedBy=multi-user.target
+EOF
 ```
 
 ### 启动
