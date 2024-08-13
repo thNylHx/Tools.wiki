@@ -33,7 +33,7 @@ wget https://github.com/v2fly/v2ray-core/releases/download/v5.16.1/v2ray-linux-6
 unzip v2ray-linux-64.zip
 ```
 
-### 申请证书
+### 申请证书（非必须）
 #### 有域名
 ```bash
 # 安装acme：
@@ -62,6 +62,28 @@ openssl ecparam -genkey -name prime256v1 -out server.key
 
 # 生成证书：
 openssl req -new -x509 -days 36500 -key server.key -out server.crt  -subj "/CN=bing.com"
+```
+
+### 配置 V2ray
+```bash
+cat << EOF > /etc/systemd/system/v2ray.service
+[Unit]
+Description=V2Ray Service
+Documentation=https://www.v2fly.org/
+After=network.target nss-lookup.target
+
+[Service]
+User=root
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/root/v2ray/v2ray run -config /root/V2ray/config.json
+Restart=on-failure
+RestartPreventExitStatus=23
+
+[Install]
+WantedBy=multi-user.target
+EOF
 ```
 
 ### 服务端配置文件 vmess+tcp （不需要域名和证书）
