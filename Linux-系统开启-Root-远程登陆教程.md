@@ -30,7 +30,8 @@ apk add openssh
 ~~~
 #### 2、使用以下命令，添加 PermitRootLogin yes , 并重启SSH服务
 ~~~
-echo "PermitRootLogin yes \nPasswordAuthentication yes" >> /etc/ssh/sshd_config && rc-update add sshd && rc-service sshd start
+echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
+echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && rc-update add sshd && rc-service sshd start
 ~~~
 
 #### 3、使用以下命令，更新
