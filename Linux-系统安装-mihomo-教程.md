@@ -141,6 +141,12 @@ journalctl -u mihomo -o cat -e
 systemctl reload mihomo
 ```
 
+### 访问 mihomo 管理面板地址
+ip，换成你本机的ip地址即可
+```bash
+http://ip:9090/ui
+```
+
 ---
 
 # 下面类容根据自己需要
