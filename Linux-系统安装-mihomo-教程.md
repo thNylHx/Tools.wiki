@@ -16,9 +16,9 @@
 
 #### 1、使用以下命令，开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
-进入 PVE 管理后台，依次选择 PVE 节点 - Shell 里面操作；当然你也可以用 SHH 工具连接 PVE 进行操作。
+进入 **PVE 管理后台**，依次选择 **PVE 节点** - **Shell** 里面操作；当然你也可以用（**推举用此方法**） **SSH** 工具连接 PVE 进行操作。
 
-把下面 /etc/pve/lxc/ID.conf 里面的 ID 修改成你实际创建的 LXC 容器 ID
+把下面 /etc/pve/lxc/ID.conf 里面的 **ID** ，修改成你实际**创建**的 **LXC** 容器 **ID**
 ```bash
 echo -e "lxc.cgroup2.devices.allow: c 10:200 rwm\nlxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file" >>/etc/pve/lxc/ID.conf
 ```
