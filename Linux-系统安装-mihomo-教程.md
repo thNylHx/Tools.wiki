@@ -55,6 +55,8 @@ wget -O mihomo-install.sh --no-check-certificate https://raw.githubusercontent.c
 
 ### 好了一键安装 mihomo 完成，具体安装脚本的要求来就可以了。
 
+---
+
 ## 安装方式二
 
 ### 手动安装 mihomo
@@ -65,37 +67,42 @@ wget -O mihomo-install.sh --no-check-certificate https://raw.githubusercontent.c
 
 #### 3、使用以下命令，安装必要插件 （开启方法参考安装方式一的 3 ）
 
-#### 4、使用以下命令，创建 mihomo 并进入文件夹
+#### 4、使用以下命令，开启 V4 路由转发
+```
+echo -e "net.ipv4.ip_forward = 1" >>/etc/sysctl.conf && reboot
+```
+
+#### 5、使用以下命令，创建 mihomo 并进入文件夹
 ```bash
 mkdir /root/mihomo && cd /root/mihomo
 ```
 
-#### 4、使用以下命令，下载 mihomo 内核（首先查看 [最新版](https://wiki.metacubex.one/startup/#__tabbed_1_2) 的版本号，下面命令里面的 **974332c** 版本号，**需要修改成最新的版本号！！！**）
+#### 6、使用以下命令，下载 mihomo 内核（首先查看 [最新版](https://wiki.metacubex.one/startup/#__tabbed_1_2) 的版本号，下面命令里面的 **974332c** 版本号，**需要修改成最新的版本号！！！**）
 ```bash
 wget https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-compatible-alpha-974332c.gz
 ```
 
-#### 5、使用以下命令，解压文件，（需要修改成你下载的版本号！！！）
+#### 7、使用以下命令，解压文件，（需要修改成你下载的版本号！！！）
 ```bash
 gzip -d mihomo-linux-amd64-compatible-alpha-974332c.gz
 ```
 
-#### 6、使用以下命令，授权最高权限，（需要修改成你下载的版本号！！！）
+#### 8、使用以下命令，授权最高权限，（需要修改成你下载的版本号！！！）
 ```bash
 chmod 777 mihomo-linux-amd64-compatible-alpha-974332c
 ```
 
-#### 7、使用以下命令，重命名 mihomo，（需要修改成你下载的版本号！！！）
+#### 9、使用以下命令，重命名 mihomo，（需要修改成你下载的版本号！！！）
 ```bash
 mv mihomo-linux-amd64-compatible-alpha-974332c mihomo
 ```
 
-#### 8、使用以下命令，安装 UI 界面
+#### 10、使用以下命令，安装 UI 界面
 ```bash
 git clone https://github.com/metacubex/metacubexd.git -b gh-pages /root/mihomo/ui
 ```
 
-#### 9、使用以下命令，创建 systemd 配置文件
+#### 11、使用以下命令，创建 systemd 配置文件
 ```bash
 cat << EOF > /etc/systemd/system/mihomo.service
 [Unit]
@@ -118,14 +125,14 @@ WantedBy=multi-user.target
 EOF
 ```
 
-#### 10、使用以下命令，创建 mihomo 配置文件文件夹
+#### 12、使用以下命令，创建 mihomo 配置文件文件夹
 
 把我提供的 [配置文件](https://github.com/thNylHx/Tools/blob/main/Config/mihomo/meta.yaml)，添加你的机场订阅后，拷贝进去
 ```bash
 nano /root/mihomo/config.yaml
 ```
 
-#### 依次运行下面命令
+#### 13、依次运行下面命令
 ```bash
 ### 1、使用以下命令，重新加载 systemd
 systemctl daemon-reload
