@@ -1,18 +1,23 @@
 # Linux 系统安装 mihomo 教程
 
->适用于 Debian & Ubuntu 系统（我的环境是 PVE 虚拟机 LXC 容器，也叫 CT 模板）；
+> 适用于 Debian & Ubuntu 系统（我的环境是 PVE 虚拟机 LXC 容器，也叫 CT 模板）；
 >
->推荐SSH工具 【[MobaXterm](https://mobaxterm.mobatek.net/download.html)】、【[FinalShell](https://www.hostbuf.com/t/988.html)】；
+> 推荐SSH工具 【[MobaXterm](https://mobaxterm.mobatek.net/download.html)】、【[FinalShell](https://www.hostbuf.com/t/988.html)】；
 >
->升级更新更换好 【[查看 LXC 源](https://github.com/axcsz/Collect/wiki/Proxmox-VE-%E7%B3%BB%E7%BB%9F-%E6%8D%A2%E6%BA%90%E6%95%99%E7%A8%8B)】；
+> 升级更新更换好 【[查看 LXC 源](https://github.com/axcsz/Collect/wiki/Proxmox-VE-%E7%B3%BB%E7%BB%9F-%E6%8D%A2%E6%BA%90%E6%95%99%E7%A8%8B)】；
 >
->如果需要使用第三方工具登录（此方法适合用于 PVE 虚拟机下的 LXC 容器） 【[开启 ROOT ](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】；
+> 如果需要使用第三方工具登录（此方法适合用于 PVE 虚拟机下的 LXC 容器） 【[开启 ROOT ](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】；
 >
->需要开启路由转发功能和开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
+> 需要开启路由转发功能和开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
 ## 安装方式一 
 
 ### 一键脚本安装 mihomo
+
+> 温馨提示：
+>
+>     1、使用一键脚本，请提前准备好你的机场订阅连接；2、面板功能 3 可以修改机场订阅连接，但是不能保存以前添加的
+> 举例说明，你安装的时候添加了2个机场，现在你需要再添加一个新的机场，那么前面2个你需要重新在添加一次。
 
 #### 1、使用以下命令，开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
