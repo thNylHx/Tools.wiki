@@ -6,7 +6,7 @@
 >
 > 升级更新更换好 【[查看 LXC 源](https://github.com/axcsz/Collect/wiki/Proxmox-VE-%E7%B3%BB%E7%BB%9F-%E6%8D%A2%E6%BA%90%E6%95%99%E7%A8%8B)】；
 >
-> 如果需要使用第三方工具登录（此方法适合用于 PVE 虚拟机下的 LXC 容器） 【[开启 ROOT ](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】；
+> 如果需要使用第三方工具登录（此方法只适合用于 PVE 虚拟机下的 LXC 容器） 【[开启 ROOT ](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】；
 >
 > 需要开启路由转发功能和开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
