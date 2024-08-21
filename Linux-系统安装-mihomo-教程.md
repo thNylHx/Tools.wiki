@@ -1,105 +1,88 @@
 # Linux 系统安装 mihomo 教程
 
-- PS：适用于 Alpine & Debian & Ubuntu 系统；
+>适用于 Debian & Ubuntu 系统（我的环境是 PVE 虚拟机 LXC 容器，也叫 CT 模板）；
+>
+>推荐SSH工具 【[MobaXterm](https://mobaxterm.mobatek.net/download.html)】、【[FinalShell](https://www.hostbuf.com/t/988.html)】；
+>
+>升级更新更换好 【[查看 LXC 源](https://github.com/axcsz/Collect/wiki/Proxmox-VE-%E7%B3%BB%E7%BB%9F-%E6%8D%A2%E6%BA%90%E6%95%99%E7%A8%8B)】；
+>
+>如果需要使用第三方工具登录（此方法适合用于 PVE 虚拟机下的 LXC 容器） 【[开启 ROOT ](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】；
+>
+>需要开启路由转发功能和开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
-- PS：推荐SSH工具【[点击进入下载 MobaXterm](https://mobaxterm.mobatek.net/download.html)】、【[点击进入下载 FinalShell](https://www.hostbuf.com/t/988.html)】；
+## 安装方式一 
 
-- PS：升级更新更换好【[点击此处查看 LXC 源](https://github.com/axcsz/Collect/wiki/Proxmox-VE-%E7%B3%BB%E7%BB%9F-%E6%8D%A2%E6%BA%90%E6%95%99%E7%A8%8B)】；
+### 一键脚本安装 mihomo
 
-- PS：如果使用第三方工具需要先开启允许登录。【[点击此处查看如何开启](https://github.com/axcsz/Collect/wiki/Linux-%E7%B3%BB%E7%BB%9F-ROOT-%E8%BF%9C%E7%A8%8B%E7%99%BB%E9%99%86%E5%BC%80%E5%90%AF%E6%95%99%E7%A8%8B)】。
+#### 1、使用以下命令，开启 TUN （此方法只适合用于 PVE 虚拟机下的 LXC 容器）
 
-- PS：需要开启路由转发功能和开启 TUN
+进入 PVE 管理后台，依次选择 PVE 节点 - Shell 里面操作；当然你也可以用 SHH 工具连接 PVE 进行操作。
 
-## 零.一、开启 TUN
-- PS：在 PVE 里面 Shell 操作
-
-### 1、使用以下命令（把下面的 _LXCID_ 修改成你实际的ID号），开启 TUN 模式
+把下面 /etc/pve/lxc/ID.conf 里面的 ID 修改成你实际创建的 LXC 容器 ID
 ```bash
-echo -e "lxc.cgroup2.devices.allow: c 10:200 rwm\nlxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file" >>/etc/pve/lxc/LXCID.conf
+echo -e "lxc.cgroup2.devices.allow: c 10:200 rwm\nlxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file" >>/etc/pve/lxc/ID.conf
 ```
 
-## 零.二、开启路由转发
-- PS：在创建的 mihomo 的 LXC 容器操作
-- PS：这一步会重启系统
-### 1、使用以下命令，开启 V4 & V6 路由转发
-```bash
-echo -e "net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 1" >>/etc/sysctl.conf && reboot
-```
-
-# Debian & Ubuntu 安装 mihomo
-
-## 一、使用以下命令，更新
+#### 2、使用以下命令，更新系统
 ```bash
 apt update && apt dist-upgrade -y
 ```
 
-## 二、使用以下命令，安装必要插件
+#### 3、使用以下命令，安装必要插件
 ```
 apt install -y curl git wget nano
 ```
 
-## 三、下载、安装和配置
+#### 4、使用以下命令，一键安装 mihomo
+```bash
+wget -O mihomo-install.sh --no-check-certificate https://raw.githubusercontent.com/thNylHx/Tools/main/Script/mihomo-install.sh && chmod +x mihomo-install.sh && ./mihomo-install.sh
+```
 
-### 1、使用以下命令，下载 mihomo 内核
-#### PS： 首先查看 [最新版](https://wiki.metacubex.one/startup/#__tabbed_3_1) 的版本号，下面命令里面的 **974332c** 版本号，**需要修改成最新的版本号！！！**
+### 好了一键安装 mihomo 完成，具体安装脚本的要求来就可以了。
+
+## 安装方式二
+
+### 手动安装 mihomo
+
+#### 1、使用以下命令，开启 TUN （开启方法参考安装方式一的 1 ）
+
+#### 2、使用以下命令，更新系统 （开启方法参考安装方式一的 2 ）
+
+#### 3、使用以下命令，安装必要插件 （开启方法参考安装方式一的 3 ）
+
+#### 4、使用以下命令，创建 mihomo 并进入文件夹
+```bash
+mkdir /root/mihomo && cd /root/mihomo
+```
+
+#### 4、使用以下命令，下载 mihomo 内核（首先查看 [最新版](https://wiki.metacubex.one/startup/#__tabbed_1_2) 的版本号，下面命令里面的 **974332c** 版本号，**需要修改成最新的版本号！！！**）
 ```bash
 wget https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-compatible-alpha-974332c.gz
 ```
 
-### 1.1、使用以下命令，下载 mihomo 内核（国内加速地址）
-```bash
-wget https://mirror.ghproxy.com/https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-compatible-alpha-974332c.gz
-```
-
-### 2、使用以下命令，解压文件，（需要修改成你下载的版本号！！！）
+#### 5、使用以下命令，解压文件，（需要修改成你下载的版本号！！！）
 ```bash
 gzip -d mihomo-linux-amd64-compatible-alpha-974332c.gz
 ```
 
-### 3、使用以下命令，授权最高权限，（需要修改成你下载的版本号！！！）
+#### 6、使用以下命令，授权最高权限，（需要修改成你下载的版本号！！！）
 ```bash
 chmod 777 mihomo-linux-amd64-compatible-alpha-974332c
 ```
 
-### 4、使用以下命令，移动/usr/local/bin/mihomo，（需要修改成你下载的版本号！！！）
+#### 7、使用以下命令，重命名 mihomo，（需要修改成你下载的版本号！！！）
 ```bash
-mv mihomo-linux-amd64-compatible-alpha-974332c /usr/local/bin/mihomo
+mv mihomo-linux-amd64-compatible-alpha-974332c mihomo
 ```
 
-### 5、使用以下命令，创建 mihomo 文件夹
+#### 8、使用以下命令，安装 UI 界面
 ```bash
-mkdir /etc/mihomo
+git clone https://github.com/metacubex/metacubexd.git -b gh-pages /root/mihomo/ui
 ```
 
-### 6、使用以下命令，把配置文件全部粘贴进去，按 Ctrl+x，按y保存。
-- ps：使用官方推荐配置或者自己按照官方例子修改，也可以使用我提供的 [config](https://github.com/axcsz/Collect/blob/master/Clash.Meta/config.yaml) 文件
+#### 9、使用以下命令，创建 systemd 配置文件
 ```bash
-nano /etc/mihomo/config.yaml
-```
-
-### 7、使用以下命令，安装 UI 界面
-```bash
-git clone https://github.com/metacubex/metacubexd.git -b gh-pages /etc/mihomo/ui
-```
-
-### 7.1、使用以下命令，安装 UI 界面（国内加速地址）
-```bash
-git clone https://mirror.ghproxy.com/https://github.com/metacubex/metacubexd.git -b gh-pages /etc/mihomo/ui
-```
-
-#### 7.2、使用以下命令，更新UI界面(metacubexd)
-```bash
-git -C /etc/mihomo/ui pull -r
-```
-
-### 8、使用以下命令，创建 systemd 文件
-```bash
-nano /etc/systemd/system/mihomo.service
-```
-
-### 9、拷贝下面内全部类容，粘贴进去，按Ctrl+x，按y保存。
-- PS：先在 [官网](https://wiki.metacubex.one/startup/service/) 看看有没有更新
-```bash
+cat << EOF > /etc/systemd/system/mihomo.service
 [Unit]
 Description=mihomo Daemon, Another Clash Kernel.
 After=network.target NetworkManager.service systemd-networkd.service iwd.service
@@ -112,14 +95,21 @@ CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_SYS_TIM
 AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_SYS_TIME CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
 Restart=always
 ExecStartPre=/usr/bin/sleep 1s
-ExecStart=/usr/local/bin/mihomo -d /etc/mihomo
+ExecStart=/root/mihomo/mihomo -d /root/mihomo
 ExecReload=/bin/kill -HUP $MAINPID
 
 [Install]
 WantedBy=multi-user.target
+EOF
 ```
 
-## 四、启动 mihomo
+#### 10、使用以下命令，创建 mihomo 配置文件文件夹
+
+把我提供的 [配置文件](https://github.com/thNylHx/Tools/blob/main/Config/mihomo/meta.yaml)，添加你的机场订阅后，拷贝进去
+```bash
+nano /root/mihomo/config.yaml
+```
+
 #### 依次运行下面命令
 ```bash
 ### 1、使用以下命令，重新加载 systemd
@@ -141,13 +131,7 @@ journalctl -u mihomo -o cat -e
 systemctl reload mihomo
 ```
 
-
-***
-
-# Alpine 安装 mihomo
-- PS：修改中
-
-***
+---
 
 # 下面类容根据自己需要
 - PS：此操作是用 SSH 工具连接 PVE
@@ -191,56 +175,4 @@ DHCP = no
 IPv6AcceptRA = false
 ```
 
-# 无聊弄的，不需要
-```bash
-cat << EOF > /etc/systemd/system/mihomo.service
-[Unit]
-Description=mihomo Daemon, Another Clash Kernel.
-After=network.target NetworkManager.service systemd-networkd.service iwd.service
 
-[Service]
-Type=simple
-LimitNPROC=500
-LimitNOFILE=1000000
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_SYS_TIME CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
-AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_SYS_TIME CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
-Restart=always
-ExecStartPre=/usr/bin/sleep 1s
-ExecStart=/usr/local/bin/mihomo -d /etc/mihomo
-ExecReload=/bin/kill -HUP $MAINPID
-
-[Install]
-WantedBy=multi-user.target
-EOF
-```
-
-# 开启 TUN
-### 方案二
-### 1、使用以下命令，打开（把下面的 _LXCID_ 修改成你实际的ID号）
-```bash
-nano /etc/pve/lxc/LXCID.conf
-```
-
-### 2、拷贝下面内全部类容，并粘贴最后面，按Ctrl+x，按y保存。
-```bash
-lxc.cgroup2.devices.allow: c 10:200 rwm
-lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
-```
-
-# 开启路由转发
-### 方案二
-### 1、使用以下命令，打开
-```bash
-nano /etc/sysctl.conf
-```
-
-### 2、拷贝下面内全部类容，并粘贴最后面，按Ctrl+x，按y保存。
-```bash
-net.ipv4.ip_forward = 1
-net.ipv6.conf.all.forwarding = 1
-```
-
-### 3、使用下面命令，重启系统
-```bash
-reboot
-```
