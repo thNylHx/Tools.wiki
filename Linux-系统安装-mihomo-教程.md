@@ -29,15 +29,13 @@
 
 #### 1、开启 TUN
 
-**1)**、进入 **PVE** 管理后台，依次选择 **PVE** 节点 - **Shell** 里面操作（如下图）；
+**1)**、进入 **PVE** 管理后台，依次选择 **PVE** 节点 - **Shell** 里面操作；
 
 把下面 /etc/pve/lxc/ID.conf 里面的 **ID** ，修改成你实际 **创建** 的 **LXC** 容器 **ID**
 
 ```bash
 echo -e "lxc.cgroup2.devices.allow: c 10:200 rwm\nlxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file" >>/etc/pve/lxc/ID.conf
 ```
-
-![image](https://github.com/user-attachments/assets/650facf6-5c90-4604-b5a8-24947d651226)
 
 **2)**、用上面推举的 **SSH** 工具连接 **PVE** 进行操作
 
@@ -54,14 +52,6 @@ echo -e "lxc.cgroup2.devices.allow: c 10:200 rwm\nlxc.mount.entry: /dev/net/tun 
 ```bash
 /dev/net/tun
 ```
-
-![image](https://github.com/user-attachments/assets/df47c9e8-6544-4620-aa50-1ca3bfa25028)
-
-![image](https://github.com/user-attachments/assets/81366a55-599a-4baf-98f6-1368be40eb97)
-
-![image](https://github.com/user-attachments/assets/4ec37593-2755-42fb-b876-19d53539b860)
-
-![image](https://github.com/user-attachments/assets/68218a65-6f49-4122-9f0b-4f027cb22086)
 
 #### 2、使用以下命令，更新系统
 
