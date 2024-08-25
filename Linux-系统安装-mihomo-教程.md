@@ -62,7 +62,7 @@ apt update && apt dist-upgrade -y
 #### 3、使用以下命令，安装必要插件
 
 ```
-apt install -y curl git wget nano
+apt-get install jq unzip curl git wget vim dnsutils openssl coreutils grep gawk iptables gunzip -y
 ```
 
 #### 4、使用以下命令，一键安装 mihomo
