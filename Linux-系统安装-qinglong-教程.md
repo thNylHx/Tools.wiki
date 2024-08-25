@@ -1,4 +1,4 @@
-# Linux 系统安装 qinglong 面板教程
+# Linux 系统安装 qinglong 教程
 
 - PS：适用于 Alpine & Debian & Ubuntu 系统；
 
